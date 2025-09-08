@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>URL Shortener</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <header class="container">
+    <h1>URL Shortener</h1>
+    <p class="subtitle">Paste a long URL to get a short link you can share.</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <form id="shorten-form">
+        <label for="long-url">Enter a long URL</label>
+        <div class="input-row">
+          <input id="long-url" name="url" type="url" placeholder="https://example.com/very/long/link" required />
+          <button type="submit" class="primary">Shorten</button>
+        </div>
+        <p id="form-hint" class="hint">Tip: Include the protocol (http:// or https://)</p>
+      </form>
+
+      <div id="result" class="result hidden">
+        <div class="result-row">
+          <input id="short-url" type="text" readonly />
+          <button id="copy-btn" class="secondary" type="button">Copy</button>
+        </div>
+        <div class="actions">
+          <a id="open-link" class="link" target="_blank" rel="noopener">Open</a>
+          <button id="analytics-btn" class="link" type="button">View analytics</button>
+          <button id="qr-btn" class="link" type="button">QR</button>
+        </div>
+        <div id="qr" class="qr hidden"></div>
+      </div>
+
+      <div id="analytics" class="analytics hidden">
+        <h3>Analytics</h3>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-number" id="total-clicks">0</div>
+            <div class="stat-label">Total Clicks</div>
+          </div>
+        </div>
+        <details>
+          <summary>Visit history</summary>
+          <ul id="visit-list" class="visit-list"></ul>
+        </details>
+      </div>
+
+      <div id="message" class="message"></div>
+    </section>
+
+    <section class="card light">
+      <h3>How it works</h3>
+      <ol class="steps">
+        <li>Submit a long URL using the form above.</li>
+        <li>We call POST <code>/url</code> on this server to get a short ID.</li>
+        <li>Your short link will be <code>http://localhost:8000/&lt;id&gt;</code>.</li>
+        <li>Analytics are available at GET <code>/url/analytics/&lt;id&gt;</code>.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="container footer">Built with Express + MongoDB</footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

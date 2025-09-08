@@ -17,3 +17,12 @@ exports.handleGenerateNewShortURL = async (req, res) => {
 
     return res.json({ id: shortID });
 };
+
+exports.handleGetAnalytics = async (req,res) => {
+    const shortId = req.params.shortId;
+    const result = await Url.findOne({ shortId });
+
+    return res.json( { totalclicks : result.visitHistory.length ,
+         analytics:result.visitHistory})
+}
+
